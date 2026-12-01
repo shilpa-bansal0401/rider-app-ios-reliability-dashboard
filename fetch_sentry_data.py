@@ -87,7 +87,7 @@ REL_BQ_END   = REL_END_DATE.strftime("%Y-%m-%d")
 
 HANGS_QUERY   = '!user.id:*-*-*-*-* app.in_foreground:True "*App hang* detected*"'
 PROJECTED_HANGS_QUERY = HANGS_QUERY + ' !stack.function:HangInjectionService.imitateHangIfEligible'
-CRASHES_QUERY = "level:fatal handled:no !stack.package:*gpsmaster* !stack.package:*GPSTraveller* !user.id:*-*-*-*-* !issue:RIDER-APP-IOS-Z7 !issue:RIDER-APP-IOS-1BM !issue:RIDER-APP-IOS-3DVQ"
+CRASHES_QUERY = "level:fatal handled:no !stack.package:*gpsmaster* !stack.package:*GPSTraveller* !user.id:*-*-*-*-* !issue:RIDER-APP-IOS-Z7 !issue:RIDER-APP-IOS-1BM !user.id:[sa-4896101,sa-4896100,sa-1307380,sa-1164945,qa-1955898,qa-1792085,om-4696332,om-1807824,kw-2639826,jo-4435472,frb4AyBGqkt1tQcRC9jzVQ,bh-3923265,ae-940118,ae-847808,ae-799731,ae-4762365,ae-4610070,ae-4377040,ae-4305324,ae-4060064,ae-3888373,ae-3865938,ae-2660902,ae-2521772,ae-2166684,ae-2097556,ae-2059023,ae-1919104,ae-1835757,ae-1560468,ae-1505386,ae-1490162,ae-1301749,ae-1258963,ae-1248300,ae-1218734,86104438-72A6-4D4D-8AD0-330D4AFDEAAA,28E4AC66-EF09-4B27-8F67-650BA19663FE]"
 
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 
@@ -123,20 +123,20 @@ def rel_filter_str(rel):
 # ── Brand definitions (shared by Excel and HTML outputs) ──────────────────────
 
 BRANDS = [
-    {"name": "Foodpanda",     "bq_key": "foodpanda",     "sentry_key": "foodpanda",     "bundle_id": "com.logistics.rider.foodpanda",     "sentry_aliases": ["foodpanda", "panda", "pandarider", "panda rider"],                    "app_size": 79.7, "asti": 3.6, "stti": 0.783, "riders": 78203},
-    {"name": "Foodora",       "bq_key": "foodora",       "sentry_key": "foodora",       "bundle_id": "com.logistics.rider.foodora",       "sentry_aliases": ["foodora", "foodora rider"],                                           "app_size": 87.7, "asti": 3.6, "stti": 0.783, "riders": 14946},
-    {"name": "Talabat",       "bq_key": "talabat",       "sentry_key": "talabat",       "bundle_id": "com.logistics.rider.talabat",       "sentry_aliases": ["talabat", "talabat rider", "Talabat"],                                           "app_size": 79.7, "asti": 3.6, "stti": 0.783, "riders": 16988},
-    {"name": "pedidosya",     "bq_key": "pedidosya",     "sentry_key": "pedidosya",     "bundle_id": "com.logistics.rider.pedidosya",     "sentry_aliases": ["PedidosYa", "pedidosYa", "peya", "peya rider"],                     "app_size": 69.4, "asti": 3.6, "stti": 0.783, "riders": 20641},
-    {"name": "HungerStation", "bq_key": "hungerstation", "sentry_key": "hungerstation", "bundle_id": "com.logistics.rider.hungerstation", "sentry_aliases": ["hungerStation", "hungerstation rider", "HungerStation"],                             "app_size": 83.6, "asti": 3.6, "stti": 0.783, "riders": 10630},
-    {"name": "Yemeksepeti",   "bq_key": "yemeksepeti",   "sentry_key": "yemeksepeti",   "bundle_id": "com.logistics.rider.yemeksepeti",   "sentry_aliases": ["yemeksepeti", "yemek", "yemek rider"],                               "app_size": 79.8, "asti": 3.6, "stti": 0.783, "riders": 2186},
-    {"name": "Glovo",         "bq_key": "glovo",         "sentry_key": "glovo",         "bundle_id": "com.logistics.rider.glovo",         "sentry_aliases": ["glovo", "glovorider", "glovo rider", "Glovo"],                                 "app_size": 81.8, "asti": 3.6, "stti": 0.783, "riders": 46896},
-    {"name": "Woowa",         "bq_key": "woowabros",     "sentry_key": "woowa",         "bundle_id": "com.logistics.rider.woowabros",     "sentry_aliases": ["woowa", "woowa rider"],                                               "app_size": 78.7, "asti": 3.6, "stti": 0.783, "riders": 731},
-    {"name": "efood",         "bq_key": "efood",         "sentry_key": "efood",         "bundle_id": "com.logistics.rider.efood",         "sentry_aliases": ["efood", "efood rider"],                                                             "app_size": 71.4, "asti": 3.6, "stti": 0.783, "riders": 5258},
-    {"name": "Foody",         "bq_key": "foody",         "sentry_key": "foody",         "bundle_id": "com.logistics.rider.foody",         "sentry_aliases": ["foody"],                                                             "app_size": 71.3, "asti": 3.6, "stti": 0.783, "riders": 729},
+    {"name": "Foodpanda",     "bq_key": "foodpanda",     "sentry_key": "foodpanda",     "bundle_id": "com.logistics.rider.foodpanda",     "sentry_aliases": ["foodpanda", "panda", "pandarider", "panda rider"],                    "app_size": 79.7, "asti": 3.93, "stti": 0.79, "riders": 78203},
+    {"name": "Foodora",       "bq_key": "foodora",       "sentry_key": "foodora",       "bundle_id": "com.logistics.rider.foodora",       "sentry_aliases": ["foodora", "foodora rider"],                                           "app_size": 87.7, "asti": 3.93, "stti": 0.79, "riders": 14946},
+    {"name": "Talabat",       "bq_key": "talabat",       "sentry_key": "talabat",       "bundle_id": "com.logistics.rider.talabat",       "sentry_aliases": ["talabat", "talabat rider", "Talabat"],                                           "app_size": 79.7, "asti": 3.93, "stti": 0.79, "riders": 16988},
+    {"name": "pedidosya",     "bq_key": "pedidosya",     "sentry_key": "pedidosya",     "bundle_id": "com.logistics.rider.pedidosya",     "sentry_aliases": ["PedidosYa", "pedidosYa", "peya", "peya rider"],                     "app_size": 69.4, "asti": 3.93, "stti": 0.79, "riders": 20641},
+    {"name": "HungerStation", "bq_key": "hungerstation", "sentry_key": "hungerstation", "bundle_id": "com.logistics.rider.hungerstation", "sentry_aliases": ["hungerStation", "hungerstation rider", "HungerStation"],                             "app_size": 83.6, "asti": 3.93, "stti": 0.79, "riders": 10630},
+    {"name": "Yemeksepeti",   "bq_key": "yemeksepeti",   "sentry_key": "yemeksepeti",   "bundle_id": "com.logistics.rider.yemeksepeti",   "sentry_aliases": ["yemeksepeti", "yemek", "yemek rider"],                               "app_size": 79.8, "asti": 3.93, "stti": 0.79, "riders": 2186},
+    {"name": "Glovo",         "bq_key": "glovo",         "sentry_key": "glovo",         "bundle_id": "com.logistics.rider.glovo",         "sentry_aliases": ["glovo", "glovorider", "glovo rider", "Glovo"],                                 "app_size": 81.8, "asti": 3.93, "stti": 0.79, "riders": 46896},
+    {"name": "Woowa",         "bq_key": "woowabros",     "sentry_key": "woowa",         "bundle_id": "com.logistics.rider.woowabros",     "sentry_aliases": ["woowa", "woowa rider"],                                               "app_size": 78.7, "asti": 3.93, "stti": 0.79, "riders": 731},
+    {"name": "efood",         "bq_key": "efood",         "sentry_key": "efood",         "bundle_id": "com.logistics.rider.efood",         "sentry_aliases": ["efood", "efood rider"],                                                             "app_size": 71.4, "asti": 3.93, "stti": 0.79, "riders": 5258},
+    {"name": "Foody",         "bq_key": "foody",         "sentry_key": "foody",         "bundle_id": "com.logistics.rider.foody",         "sentry_aliases": ["foody"],                                                             "app_size": 71.3, "asti": 3.93, "stti": 0.79, "riders": 729},
 ]
 
 # Hardcoded hang-free rate (%) applied to every brand; no longer derived from Sentry.
-HANG_RATE    = 99.53
+HANG_RATE    = 99.55
 # Hardcoded screen availability (%) applied to every brand.
 SCREEN_AVAILABILITY = 99.89
 WEIGHTS      = [0.3966, 0.0758, 0.0861, 0.1047, 0.0539, 0.0111, 0.2378, 0.0037, 0.0267, 0.0037]
@@ -1000,14 +1000,14 @@ def generate_html_report(bq_users_by_brand, crash_by_brand, hang_by_brand, fireb
   <div class="footer">
     <strong>Notes:</strong><br>
     &bull; <strong>Crash Free % / App Hangs %</strong> — computed from Sentry Discover API
-      (<code>level:fatal handled:no !stack.package:*gpsmaster* !stack.package:*GPSTraveller* !user.id:*-*-*-*-* !issue:RIDER-APP-IOS-Z7 !issue:RIDER-APP-IOS-1BM !issue:RIDER-APP-IOS-3DVQ</code> / <code>!user.id:*-*-*-*-* app.in_foreground:True "*App hang* detected*"</code>)
+      (<code>{CRASHES_QUERY}</code> / <code>!user.id:*-*-*-*-* app.in_foreground:True "*App hang* detected*"</code>)
       against BQ daily user counts for the period.<br>
     &bull; <strong>Frozen Frames % / Skipped Frames %</strong> — single aggregated value from Firebase Performance BQ,
       applied to all brands equally.<br>
     &bull; <strong>Weighted AVG</strong> — SUMPRODUCT of brand values with rider-share weights.<br>
     &bull; <strong>AQS formula</strong> — <code>min(100, max(0, (((value - baseline) / (target - baseline)) * 50) + 50)) * weight%</code><br>
     &bull; BQ_AVAILABLE = <code>{bq_available_str}</code> &nbsp;|&nbsp;
-      Frozen frames (0.3%), skipped frames (0.90%), hang rate (99.53%) and screen availability (99.89%) are hardcoded values.<br>
+      Frozen frames (0.3%), skipped frames (0.90%), hang rate (99.55%) and screen availability (99.89%) are hardcoded values.<br>
     &bull; Rows marked with <span style="color:#9ca3af">*</span> used fallback CFU/hang values (BQ user count was zero).
   </div>
 </div>
@@ -1022,7 +1022,7 @@ def generate_html_report(bq_users_by_brand, crash_by_brand, hang_by_brand, fireb
   <div class="footer">
     <strong>Notes:</strong><br>
     &bull; <strong>Crash Free % / App Hangs %</strong> — computed from Sentry Discover API
-      (<code>level:fatal handled:no !stack.package:*gpsmaster* !stack.package:*GPSTraveller* !user.id:*-*-*-*-* !issue:RIDER-APP-IOS-Z7 !issue:RIDER-APP-IOS-1BM !issue:RIDER-APP-IOS-3DVQ</code> / <code>!user.id:*-*-*-*-* app.in_foreground:True "*App hang* detected*"</code>)
+      (<code>{CRASHES_QUERY}</code> / <code>!user.id:*-*-*-*-* app.in_foreground:True "*App hang* detected*"</code>)
       against BQ daily user counts for the period.<br>
     &bull; <strong>Frozen Frames % / Skipped Frames %</strong> — single aggregated value from Firebase Performance BQ,
       applied to all brands equally.<br>
@@ -1030,7 +1030,7 @@ def generate_html_report(bq_users_by_brand, crash_by_brand, hang_by_brand, fireb
     &bull; <strong>Weighted AVG</strong> — SUMPRODUCT of brand values with rider-share weights.<br>
     &bull; <strong>AQS formula</strong> — <code>min(100, max(0, (((value - baseline) / (target - baseline)) * 50) + 50)) * weight%</code><br>
     &bull; BQ_AVAILABLE = <code>{bq_available_str}</code> &nbsp;|&nbsp;
-      Frozen frames (0.3%), skipped frames (0.90%), hang rate (99.53%) and screen availability (99.89%) are hardcoded values.<br>
+      Frozen frames (0.3%), skipped frames (0.90%), hang rate (99.55%) and screen availability (99.89%) are hardcoded values.<br>
     &bull; Rows marked with <span style="color:#9ca3af">*</span> used fallback CFU/hang values (BQ user count was zero).
   </div>
 </div>
@@ -1373,14 +1373,14 @@ document.getElementById('tabs').addEventListener('click', function(e) {{
 <div class="footer">
   <strong>Notes:</strong><br>
   &bull; <strong>Crash Free % / App Hangs %</strong> — computed from Sentry Discover API
-    (<code>level:fatal handled:no !stack.package:*gpsmaster* !stack.package:*GPSTraveller* !user.id:*-*-*-*-* !issue:RIDER-APP-IOS-Z7 !issue:RIDER-APP-IOS-1BM !issue:RIDER-APP-IOS-3DVQ</code> / <code>!user.id:*-*-*-*-* app.in_foreground:True "*App hang* detected*"</code>)
+    (<code>{CRASHES_QUERY}</code> / <code>!user.id:*-*-*-*-* app.in_foreground:True "*App hang* detected*"</code>)
     against BQ daily user counts for the period.<br>
   &bull; <strong>Frozen Frames % / Skipped Frames %</strong> — single aggregated value from Firebase Performance BQ,
     applied to all brands equally.<br>
 {stale_footer_note}  &bull; <strong>Weighted AVG</strong> — SUMPRODUCT of brand values with rider-share weights.<br>
   &bull; <strong>AQS formula</strong> — <code>min(100, max(0, (((value - baseline) / (target - baseline)) * 50) + 50)) * weight%</code><br>
   &bull; BQ_AVAILABLE = <code>{bq_available_str}</code> &nbsp;|&nbsp;
-    Frozen frames (0.3%), skipped frames (0.90%), hang rate (99.53%) and screen availability (99.89%) are hardcoded values.<br>
+    Frozen frames (0.3%), skipped frames (0.90%), hang rate (99.55%) and screen availability (99.89%) are hardcoded values.<br>
   &bull; Rows marked with <span style="color:#9ca3af">*</span> used fallback CFU/hang values (BQ user count was zero).
 </div>
 
@@ -2078,7 +2078,7 @@ def main():
     crash_rows = shape_rows(raw_crash_rows, "CRASH_USERS", sort_by_day=False)
     backfill_zero_rows(crash_rows, "CRASH_USERS", CRASHES_QUERY, environment="production")
 
-    print("Using hardcoded frozen frames (0.3%), skipped frames (0.90%), hang rate (99.53%) and screen availability (99.89%)...")
+    print("Using hardcoded frozen frames (0.3%), skipped frames (0.90%), hang rate (99.55%) and screen availability (99.89%)...")
     firebase_data = {"frozen": 0.3, "skipped": 0.90}
 
     # Aggregate per-brand totals for HTML report (no extra network calls)
