@@ -104,7 +104,7 @@
 <h1>Fatal Crash Analysis — Rider iOS</h1>
 <p class="subtitle">
   Filter: <code>level:fatal handled:no</code> &nbsp;|&nbsp;
-  Data fetched: 7 Dec 2026 &nbsp;|&nbsp;
+  Data fetched: 8 Dec 2026 &nbsp;|&nbsp;
   Months: Oct 2026 · Nov 2026 · Dec 2026
 </p>
 
@@ -264,8 +264,8 @@
 
 <div class="panel" id="panel-country">
   <p style="font-size:13px;color:#666;margin-bottom:16px;">
-    Crash-impacted riders by <code>country_code</code> — December 2026 (partial, data up to 7 Dec 2026) &nbsp;|&nbsp;
-    Total riders from BigQuery (<code>rider_devices</code>, iOS, 2026-12-01 – 2026-12-08) &nbsp;|&nbsp;
+    Crash-impacted riders by <code>country_code</code> — December 2026 (partial, data up to 8 Dec 2026) &nbsp;|&nbsp;
+    Total riders from BigQuery (<code>rider_devices</code>, iOS, 2026-12-01 – 2026-12-09) &nbsp;|&nbsp;
     Click any row to open Sentry filtered by that country
   </p>
   <div style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:18px;margin-bottom:24px;overflow:auto;">
@@ -289,7 +289,7 @@
   <br>• <strong>Counts are deduplicated</strong> — each issue counted in exactly one category (highest priority wins).
      Priority: QUIC Protocol › Data Sync Upload › Watchdog/Fatal Hangs › Mapbox › Location › Core Logic/Concurrency › UIKit/Foundation.
   <br>• <strong>Filter:</strong> <code>level:fatal handled:no</code> — actionable unresolved fatal crashes where the event is unhandled.
-  <br>• <strong>Dec 2026 is a partial month (data up to 7 Dec 2026).</strong> Earlier months in this report are complete months.
+  <br>• <strong>Dec 2026 is a partial month (data up to 8 Dec 2026).</strong> Earlier months in this report are complete months.
   <br>• <strong>Device Class tab:</strong> both crash-impacted riders (Sentry) and fleet totals (BigQuery) are for yesterday only — giving a true daily impact rate.
   <br>• <strong>Delta arrows:</strong> ▲ = more users impacted (worse), ▼ = fewer (better).
   <br>• <strong>Release 4.2625.3 is excluded</strong> — it only rolled out to ~5% of riders and is not comparable to full-rollout releases.
@@ -512,15 +512,15 @@ const MONTHS          = [
   {
     "label": "December 2026",
     "short": "Dec 2026",
-    "total": 1258,
+    "total": 1332,
     "start": "2026-12-01T00:00:00",
-    "end": "2026-12-08T00:00:00",
+    "end": "2026-12-09T00:00:00",
     "categories": [
       {
         "key": "quic",
         "label": "QUIC Protocol",
         "color": "#A0C4FF",
-        "users": 120,
+        "users": 128,
         "query": "is:unresolved level:fatal handled:no  message:*QUIC*",
         "culprits": [
           "QUIC protocol errors",
@@ -554,7 +554,7 @@ const MONTHS          = [
         "key": "watchdog",
         "label": "Watchdog / Fatal Hangs",
         "color": "#FFADAD",
-        "users": 1123,
+        "users": 1189,
         "query": "is:unresolved level:fatal handled:no  error.mechanism:watchdog_termination",
         "culprits": [
           "Watchdog termination",
@@ -1036,19 +1036,19 @@ const RELEASES        = [
   {
     "label": "4.2648.1",
     "short": "4.2648.1",
-    "users": 1681,
+    "users": 0,
     "issues": 0,
-    "start": "2026-09-08T00:00:00",
-    "end": "2026-12-07T00:00:00",
+    "start": "2026-09-09T00:00:00",
+    "end": "2026-12-08T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1111"
   },
   {
     "label": "4.2649.1",
     "short": "4.2649.1",
-    "users": 638,
+    "users": 0,
     "issues": 0,
-    "start": "2026-09-08T00:00:00",
-    "end": "2026-12-07T00:00:00",
+    "start": "2026-09-09T00:00:00",
+    "end": "2026-12-08T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1115"
   },
   {
@@ -1056,8 +1056,8 @@ const RELEASES        = [
     "short": "4.2650.1",
     "users": 0,
     "issues": 0,
-    "start": "2026-09-08T00:00:00",
-    "end": "2026-12-07T00:00:00",
+    "start": "2026-09-09T00:00:00",
+    "end": "2026-12-08T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1118"
   }
 ];
@@ -1068,8 +1068,8 @@ const RELEASE_WEEKLY    = [
     "week_users": [
       0,
       0,
-      650,
-      1078
+      0,
+      0
     ],
     "link_query": "is:unresolved level:fatal handled:no dist:1111"
   },
@@ -1080,7 +1080,7 @@ const RELEASE_WEEKLY    = [
       0,
       0,
       0,
-      638
+      0
     ],
     "link_query": "is:unresolved level:fatal handled:no dist:1115"
   },
@@ -1100,19 +1100,19 @@ const WATCHDOG_RELEASES = [
   {
     "label": "4.2648.1",
     "short": "4.2648.1",
-    "users": 932,
+    "users": 0,
     "issues": 0,
-    "start": "2026-09-08T00:00:00",
-    "end": "2026-12-07T00:00:00",
+    "start": "2026-09-09T00:00:00",
+    "end": "2026-12-08T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1111 error.mechanism:watchdog_termination"
   },
   {
     "label": "4.2649.1",
     "short": "4.2649.1",
-    "users": 348,
+    "users": 0,
     "issues": 0,
-    "start": "2026-09-08T00:00:00",
-    "end": "2026-12-07T00:00:00",
+    "start": "2026-09-09T00:00:00",
+    "end": "2026-12-08T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1115 error.mechanism:watchdog_termination"
   },
   {
@@ -1120,8 +1120,8 @@ const WATCHDOG_RELEASES = [
     "short": "4.2650.1",
     "users": 0,
     "issues": 0,
-    "start": "2026-09-08T00:00:00",
-    "end": "2026-12-07T00:00:00",
+    "start": "2026-09-09T00:00:00",
+    "end": "2026-12-08T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1118 error.mechanism:watchdog_termination"
   }
 ];
@@ -1129,25 +1129,25 @@ const MAPBOX_RELEASES   = [
   {
     "label": "4.2648.1",
     "short": "4.2648.1",
-    "users": 157,
-    "start": "2026-09-08T00:00:00",
-    "end": "2026-12-07T00:00:00",
+    "users": 0,
+    "start": "2026-09-09T00:00:00",
+    "end": "2026-12-08T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1111 Mapbox"
   },
   {
     "label": "4.2649.1",
     "short": "4.2649.1",
-    "users": 47,
-    "start": "2026-09-08T00:00:00",
-    "end": "2026-12-07T00:00:00",
+    "users": 0,
+    "start": "2026-09-09T00:00:00",
+    "end": "2026-12-08T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1115 Mapbox"
   },
   {
     "label": "4.2650.1",
     "short": "4.2650.1",
     "users": 0,
-    "start": "2026-09-08T00:00:00",
-    "end": "2026-12-07T00:00:00",
+    "start": "2026-09-09T00:00:00",
+    "end": "2026-12-08T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1118 Mapbox"
   }
 ];
@@ -1156,17 +1156,17 @@ const DEVICE_CLASS      = [
     "key": "high",
     "label": "High-end",
     "color": "#6366f1",
-    "impacted_users": 252,
+    "impacted_users": 0,
     "query": "is:unresolved level:fatal handled:no device.class:high",
-    "total_riders": 172796
+    "total_riders": 0
   },
   {
     "key": "medium",
     "label": "Mid-range",
     "color": "#f59e0b",
-    "impacted_users": 108,
+    "impacted_users": 0,
     "query": "is:unresolved level:fatal handled:no device.class:medium",
-    "total_riders": 52033
+    "total_riders": 0
   },
   {
     "key": "low",
@@ -1174,447 +1174,14 @@ const DEVICE_CLASS      = [
     "color": "#94a3b8",
     "impacted_users": 0,
     "query": "is:unresolved level:fatal handled:no device.class:low",
-    "total_riders": 4745
+    "total_riders": 0
   }
 ];
 const COUNTRY_DATA      = {
   "month": "December 2026",
   "start": "2026-12-01T00:00:00",
-  "end": "2026-12-08T00:00:00",
-  "countries": [
-    {
-      "country_code": "tw",
-      "users": 420,
-      "total_riders": 38099,
-      "query": "is:unresolved level:fatal handled:no country:tw"
-    },
-    {
-      "country_code": "my",
-      "users": 166,
-      "total_riders": 15060,
-      "query": "is:unresolved level:fatal handled:no country:my"
-    },
-    {
-      "country_code": "ph",
-      "users": 159,
-      "total_riders": 9260,
-      "query": "is:unresolved level:fatal handled:no country:ph"
-    },
-    {
-      "country_code": "hk",
-      "users": 112,
-      "total_riders": 11328,
-      "query": "is:unresolved level:fatal handled:no country:hk"
-    },
-    {
-      "country_code": "sa",
-      "users": 104,
-      "total_riders": 8661,
-      "query": "is:unresolved level:fatal handled:no country:sa"
-    },
-    {
-      "country_code": "ar",
-      "users": 95,
-      "total_riders": 18833,
-      "query": "is:unresolved level:fatal handled:no country:ar"
-    },
-    {
-      "country_code": "gv-ma",
-      "users": 71,
-      "total_riders": 6046,
-      "query": "is:unresolved level:fatal handled:no country:gv-ma"
-    },
-    {
-      "country_code": "sg",
-      "users": 68,
-      "total_riders": 8286,
-      "query": "is:unresolved level:fatal handled:no country:sg"
-    },
-    {
-      "country_code": "jo",
-      "users": 65,
-      "total_riders": 5558,
-      "query": "is:unresolved level:fatal handled:no country:jo"
-    },
-    {
-      "country_code": "gv-pl",
-      "users": 55,
-      "total_riders": 12491,
-      "query": "is:unresolved level:fatal handled:no country:gv-pl"
-    },
-    {
-      "country_code": "iq",
-      "users": 48,
-      "total_riders": 2297,
-      "query": "is:unresolved level:fatal handled:no country:iq"
-    },
-    {
-      "country_code": "eg",
-      "users": 44,
-      "total_riders": 2612,
-      "query": "is:unresolved level:fatal handled:no country:eg"
-    },
-    {
-      "country_code": "cz",
-      "users": 37,
-      "total_riders": 3921,
-      "query": "is:unresolved level:fatal handled:no country:cz"
-    },
-    {
-      "country_code": "cl",
-      "users": 34,
-      "total_riders": 4556,
-      "query": "is:unresolved level:fatal handled:no country:cl"
-    },
-    {
-      "country_code": "gr",
-      "users": 33,
-      "total_riders": 7477,
-      "query": "is:unresolved level:fatal handled:no country:gr"
-    },
-    {
-      "country_code": "om",
-      "users": 33,
-      "total_riders": 3792,
-      "query": "is:unresolved level:fatal handled:no country:om"
-    },
-    {
-      "country_code": "gv-ua",
-      "users": 32,
-      "total_riders": 6581,
-      "query": "is:unresolved level:fatal handled:no country:gv-ua"
-    },
-    {
-      "country_code": "kh",
-      "users": 32,
-      "total_riders": 1019,
-      "query": "is:unresolved level:fatal handled:no country:kh"
-    },
-    {
-      "country_code": "gv-it",
-      "users": 31,
-      "total_riders": 8953,
-      "query": "is:unresolved level:fatal handled:no country:gv-it"
-    },
-    {
-      "country_code": "gv-pt",
-      "users": 28,
-      "total_riders": 5015,
-      "query": "is:unresolved level:fatal handled:no country:gv-pt"
-    },
-    {
-      "country_code": "se",
-      "users": 28,
-      "total_riders": 4411,
-      "query": "is:unresolved level:fatal handled:no country:se"
-    },
-    {
-      "country_code": "ae",
-      "users": 26,
-      "total_riders": 1048,
-      "query": "is:unresolved level:fatal handled:no country:ae"
-    },
-    {
-      "country_code": "gv-es",
-      "users": 25,
-      "total_riders": 9027,
-      "query": "is:unresolved level:fatal handled:no country:gv-es"
-    },
-    {
-      "country_code": "gv-ge",
-      "users": 20,
-      "total_riders": 2777,
-      "query": "is:unresolved level:fatal handled:no country:gv-ge"
-    },
-    {
-      "country_code": "do",
-      "users": 20,
-      "total_riders": 1634,
-      "query": "is:unresolved level:fatal handled:no country:do"
-    },
-    {
-      "country_code": "gv-ro",
-      "users": 18,
-      "total_riders": 2892,
-      "query": "is:unresolved level:fatal handled:no country:gv-ro"
-    },
-    {
-      "country_code": "gv-ng",
-      "users": 17,
-      "total_riders": 504,
-      "query": "is:unresolved level:fatal handled:no country:gv-ng"
-    },
-    {
-      "country_code": "hu",
-      "users": 15,
-      "total_riders": 3259,
-      "query": "is:unresolved level:fatal handled:no country:hu"
-    },
-    {
-      "country_code": "pe",
-      "users": 14,
-      "total_riders": 1552,
-      "query": "is:unresolved level:fatal handled:no country:pe"
-    },
-    {
-      "country_code": "gv-rs",
-      "users": 14,
-      "total_riders": 699,
-      "query": "is:unresolved level:fatal handled:no country:gv-rs"
-    },
-    {
-      "country_code": "kw",
-      "users": 14,
-      "total_riders": 652,
-      "query": "is:unresolved level:fatal handled:no country:kw"
-    },
-    {
-      "country_code": "gv-tn",
-      "users": 14,
-      "total_riders": 536,
-      "query": "is:unresolved level:fatal handled:no country:gv-tn"
-    },
-    {
-      "country_code": "la",
-      "users": 12,
-      "total_riders": 504,
-      "query": "is:unresolved level:fatal handled:no country:la"
-    },
-    {
-      "country_code": "no",
-      "users": 11,
-      "total_riders": 3075,
-      "query": "is:unresolved level:fatal handled:no country:no"
-    },
-    {
-      "country_code": "at",
-      "users": 11,
-      "total_riders": 2135,
-      "query": "is:unresolved level:fatal handled:no country:at"
-    },
-    {
-      "country_code": "pa",
-      "users": 11,
-      "total_riders": 642,
-      "query": "is:unresolved level:fatal handled:no country:pa"
-    },
-    {
-      "country_code": "hn",
-      "users": 11,
-      "total_riders": 637,
-      "query": "is:unresolved level:fatal handled:no country:hn"
-    },
-    {
-      "country_code": "gv-kz",
-      "users": 10,
-      "total_riders": 1656,
-      "query": "is:unresolved level:fatal handled:no country:gv-kz"
-    },
-    {
-      "country_code": "cy",
-      "users": 10,
-      "total_riders": 729,
-      "query": "is:unresolved level:fatal handled:no country:cy"
-    },
-    {
-      "country_code": "gv-ug",
-      "users": 6,
-      "total_riders": 161,
-      "query": "is:unresolved level:fatal handled:no country:gv-ug"
-    },
-    {
-      "country_code": "gv-bg",
-      "users": 5,
-      "total_riders": 1108,
-      "query": "is:unresolved level:fatal handled:no country:gv-bg"
-    },
-    {
-      "country_code": "gt",
-      "users": 5,
-      "total_riders": 562,
-      "query": "is:unresolved level:fatal handled:no country:gt"
-    },
-    {
-      "country_code": "qa",
-      "users": 5,
-      "total_riders": 142,
-      "query": "is:unresolved level:fatal handled:no country:qa"
-    },
-    {
-      "country_code": "py",
-      "users": 4,
-      "total_riders": 694,
-      "query": "is:unresolved level:fatal handled:no country:py"
-    },
-    {
-      "country_code": "uy",
-      "users": 4,
-      "total_riders": 581,
-      "query": "is:unresolved level:fatal handled:no country:uy"
-    },
-    {
-      "country_code": "cr",
-      "users": 4,
-      "total_riders": 527,
-      "query": "is:unresolved level:fatal handled:no country:cr"
-    },
-    {
-      "country_code": "gv-md",
-      "users": 4,
-      "total_riders": 389,
-      "query": "is:unresolved level:fatal handled:no country:gv-md"
-    },
-    {
-      "country_code": "ni",
-      "users": 4,
-      "total_riders": 296,
-      "query": "is:unresolved level:fatal handled:no country:ni"
-    },
-    {
-      "country_code": "gv-kg",
-      "users": 3,
-      "total_riders": 535,
-      "query": "is:unresolved level:fatal handled:no country:gv-kg"
-    },
-    {
-      "country_code": "bd",
-      "users": 3,
-      "total_riders": 404,
-      "query": "is:unresolved level:fatal handled:no country:bd"
-    },
-    {
-      "country_code": "gv-ci",
-      "users": 3,
-      "total_riders": 300,
-      "query": "is:unresolved level:fatal handled:no country:gv-ci"
-    },
-    {
-      "country_code": "mm",
-      "users": 3,
-      "total_riders": 134,
-      "query": "is:unresolved level:fatal handled:no country:mm"
-    },
-    {
-      "country_code": "ec",
-      "users": 2,
-      "total_riders": 973,
-      "query": "is:unresolved level:fatal handled:no country:ec"
-    },
-    {
-      "country_code": "ve",
-      "users": 2,
-      "total_riders": 391,
-      "query": "is:unresolved level:fatal handled:no country:ve"
-    },
-    {
-      "country_code": "pk",
-      "users": 2,
-      "total_riders": 240,
-      "query": "is:unresolved level:fatal handled:no country:pk"
-    },
-    {
-      "country_code": "gv-me",
-      "users": 2,
-      "total_riders": 196,
-      "query": "is:unresolved level:fatal handled:no country:gv-me"
-    },
-    {
-      "country_code": "bh",
-      "users": 2,
-      "total_riders": 112,
-      "query": "is:unresolved level:fatal handled:no country:bh"
-    },
-    {
-      "country_code": "sv",
-      "users": 1,
-      "total_riders": 496,
-      "query": "is:unresolved level:fatal handled:no country:sv"
-    },
-    {
-      "country_code": "bo",
-      "users": 1,
-      "total_riders": 331,
-      "query": "is:unresolved level:fatal handled:no country:bo"
-    },
-    {
-      "country_code": "gv-hr",
-      "users": 1,
-      "total_riders": 151,
-      "query": "is:unresolved level:fatal handled:no country:gv-hr"
-    },
-    {
-      "country_code": "gv-ke",
-      "users": 1,
-      "total_riders": 77,
-      "query": "is:unresolved level:fatal handled:no country:gv-ke"
-    },
-    {
-      "country_code": "t3",
-      "users": 0,
-      "total_riders": 2106,
-      "query": "is:unresolved level:fatal handled:no country:t3"
-    },
-    {
-      "country_code": "gv-am",
-      "users": 0,
-      "total_riders": 142,
-      "query": "is:unresolved level:fatal handled:no country:gv-am"
-    },
-    {
-      "country_code": "t5",
-      "users": 0,
-      "total_riders": 76,
-      "query": "is:unresolved level:fatal handled:no country:t5"
-    },
-    {
-      "country_code": "de2",
-      "users": 0,
-      "total_riders": 15,
-      "query": "is:unresolved level:fatal handled:no country:de2"
-    },
-    {
-      "country_code": "kr2",
-      "users": 0,
-      "total_riders": 3,
-      "query": "is:unresolved level:fatal handled:no country:kr2"
-    },
-    {
-      "country_code": "th",
-      "users": 0,
-      "total_riders": 1,
-      "query": "is:unresolved level:fatal handled:no country:th"
-    },
-    {
-      "country_code": "fi",
-      "users": 0,
-      "total_riders": 1,
-      "query": "is:unresolved level:fatal handled:no country:fi"
-    },
-    {
-      "country_code": "b2",
-      "users": 0,
-      "total_riders": 0,
-      "query": "is:unresolved level:fatal handled:no country:b2"
-    },
-    {
-      "country_code": "q2",
-      "users": 0,
-      "total_riders": 0,
-      "query": "is:unresolved level:fatal handled:no country:q2"
-    },
-    {
-      "country_code": "gv-ba",
-      "users": 0,
-      "total_riders": 0,
-      "query": "is:unresolved level:fatal handled:no country:gv-ba"
-    },
-    {
-      "country_code": "dk",
-      "users": 0,
-      "total_riders": 0,
-      "query": "is:unresolved level:fatal handled:no country:dk"
-    }
-  ]
+  "end": "2026-12-09T00:00:00",
+  "countries": []
 };
 
 function sentryURL(row, month) {
@@ -2299,8 +1866,8 @@ MONTHS.forEach(m => {
       environment: "production",
       project: PROJECT_ID,
       query: tier.query,
-      start: "2026-12-06T00:00:00",
-      end:   "2026-12-07T00:00:00",
+      start: "2026-12-07T00:00:00",
+      end:   "2026-12-08T00:00:00",
     });
     window.open(BASE_URL + "?" + p.toString(), "_blank");
   }
