@@ -39,9 +39,9 @@ if not TOKEN:
 
 # Pin specific releases to compare in the Release Trend and Release Weekly tabs.
 PINNED_RELEASES = [
-    {"version": "4.2648.1", "dist": "1111"},
     {"version": "4.2649.1", "dist": "1115"},
     {"version": "4.2650.1", "dist": "1118"},
+    {"version": "4.2651.1", "dist": "1121"},
 ]
 
 # ── Months to analyze ─────────────────────────────────────────────────────────
