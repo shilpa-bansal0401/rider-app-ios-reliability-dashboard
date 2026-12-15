@@ -104,7 +104,7 @@
 <h1>AppHang Analysis — Rider iOS</h1>
 <p class="subtitle">
   Filter: <code>is:unresolved "*App Hang* detected*"</code> &nbsp;|&nbsp;
-  Data fetched: 14 Dec 2026 &nbsp;|&nbsp;
+  Data fetched: 15 Dec 2026 &nbsp;|&nbsp;
   Months: Oct 2026 · Nov 2026 · Dec 2026
 </p>
 
@@ -228,8 +228,8 @@
 
 <div class="panel" id="panel-country">
   <p style="font-size:13px;color:#666;margin-bottom:16px;">
-    Hang-impacted riders by <code>country_code</code> — December 2026 (partial, data up to 14 Dec 2026) &nbsp;|&nbsp;
-    Total riders from BigQuery (<code>rider_devices</code>, iOS, 2026-12-01 – 2026-12-15) &nbsp;|&nbsp;
+    Hang-impacted riders by <code>country_code</code> — December 2026 (partial, data up to 15 Dec 2026) &nbsp;|&nbsp;
+    Total riders from BigQuery (<code>rider_devices</code>, iOS, 2026-12-01 – 2026-12-16) &nbsp;|&nbsp;
     Click any row to open Sentry filtered by that country
   </p>
   <div style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:18px;margin-bottom:24px;overflow:auto;">
@@ -254,7 +254,7 @@
      Priority: Mapbox › WebKit › Firebase › Sentry SDK › Keyboard › Location › Audio › Camera › Storage.
   <br>• <strong>Filter:</strong> <code>"*App Hang* detected*"</code> — matches all AppHang events reported by the Sentry SDK.
   <br>• <strong>Firebase</strong> is statically linked — matched via <code>message:</code> contains for known culprits (<code>FIRCLS*</code>, <code>FireApp*</code>).
-  <br>• <strong>Dec 2026 is a partial month (data up to 14 Dec 2026).</strong> Earlier months in this report are complete months.
+  <br>• <strong>Dec 2026 is a partial month (data up to 15 Dec 2026).</strong> Earlier months in this report are complete months.
   <br>• <strong>Device Class tab:</strong> both hang-impacted riders (Sentry) and fleet totals (BigQuery) are for yesterday only — giving a true daily impact rate. Injected hangs (<code>HangInjectionService</code>) are excluded.
   <br>• <strong>Delta arrows:</strong> ▲ = more riders impacted (worse), ▼ = fewer (better).
   <br>• <strong>Release 4.2625.3 is excluded</strong> — it only rolled out to ~5% of riders and is not comparable to full-rollout releases.
@@ -489,15 +489,15 @@ const MONTHS              = [
   {
     "label": "December 2026",
     "short": "Dec 2026",
-    "total": 10109,
+    "total": 10718,
     "start": "2026-12-01T00:00:00",
-    "end": "2026-12-15T00:00:00",
+    "end": "2026-12-16T00:00:00",
     "categories": [
       {
         "key": "mapbox",
         "label": "Mapbox",
         "color": "#FFB3BA",
-        "users": 6577,
+        "users": 6969,
         "query": "is:unresolved \"*App Hang* detected*\"  stack.function:[*Mapbox*,*NavigationMapView*]",
         "culprits": [
           "MetalView.draw",
@@ -515,7 +515,7 @@ const MONTHS              = [
         "key": "webkit",
         "label": "WebKit / WebView",
         "color": "#BAE1FF",
-        "users": 2303,
+        "users": 2432,
         "query": "is:unresolved \"*App Hang* detected*\" !stack.package:*Mapbox* !message:*Mapbox* stack.package:*WebKit*",
         "culprits": [
           "WebViewController.webView.getter",
@@ -528,7 +528,7 @@ const MONTHS              = [
         "key": "firebase",
         "label": "Firebase / Crashlytics",
         "color": "#FFFFBA",
-        "users": 665,
+        "users": 710,
         "query": "is:unresolved \"*App Hang* detected*\" !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* message:*FIRCLS*",
         "culprits": [
           "FIRCLSFileLoopWithWriteBlock",
@@ -540,7 +540,7 @@ const MONTHS              = [
         "key": "keyboard",
         "label": "Keyboard",
         "color": "#E0BBE4",
-        "users": 320,
+        "users": 348,
         "query": "is:unresolved \"*App Hang* detected*\" !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* stack.function:*UIKeyboard*",
         "culprits": []
       },
@@ -548,7 +548,7 @@ const MONTHS              = [
         "key": "location",
         "label": "Location",
         "color": "#B2F2EF",
-        "users": 145,
+        "users": 154,
         "query": "is:unresolved \"*App Hang* detected*\" !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* !stack.function:*UIKeyboard* stack.package:*CoreLocation*",
         "culprits": [
           "AppleLocationProvider.init",
@@ -561,7 +561,7 @@ const MONTHS              = [
         "key": "audio",
         "label": "Audio / Media",
         "color": "#FDFDCC",
-        "users": 19,
+        "users": 22,
         "query": "is:unresolved \"*App Hang* detected*\" !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* !stack.function:*UIKeyboard* stack.package:*AVFoundation*",
         "culprits": [
           "AudioPlayerImpl.registerRemoteSyncProvider",
@@ -573,7 +573,7 @@ const MONTHS              = [
         "key": "camera",
         "label": "Camera / AR",
         "color": "#97EDEA",
-        "users": 80,
+        "users": 83,
         "query": "is:unresolved \"*App Hang* detected*\" !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* !stack.function:*UIKeyboard* stack.function:*QRScanCameraOverlayView*",
         "culprits": [
           "QRScanCameraOverlayView",
@@ -617,35 +617,35 @@ const WEEKS               = [
     "end": "2026-12-14T00:00:00"
   },
   {
-    "label": "Dec 14 - Dec 14 (partial)",
+    "label": "Dec 14 - Dec 15 (partial)",
     "short": "Dec 14",
     "start": "2026-12-14T00:00:00",
-    "end": "2026-12-15T00:00:00"
+    "end": "2026-12-16T00:00:00"
   }
 ];
 const RELEASES            = [
   {
     "label": "4.2649.1",
     "short": "4.2649.1",
-    "users": 5208,
-    "start": "2026-09-15T00:00:00",
-    "end": "2026-12-14T00:00:00",
+    "users": 0,
+    "start": "2026-09-16T00:00:00",
+    "end": "2026-12-15T00:00:00",
     "query": "is:unresolved \"*App Hang* detected*\" dist:1115 !stack.function:HangInjectionService.imitateHangIfEligible"
   },
   {
     "label": "4.2650.1",
     "short": "4.2650.1",
-    "users": 1682,
-    "start": "2026-09-15T00:00:00",
-    "end": "2026-12-14T00:00:00",
+    "users": 0,
+    "start": "2026-09-16T00:00:00",
+    "end": "2026-12-15T00:00:00",
     "query": "is:unresolved \"*App Hang* detected*\" dist:1118 !stack.function:HangInjectionService.imitateHangIfEligible"
   },
   {
     "label": "4.2651.1",
     "short": "4.2651.1",
     "users": 0,
-    "start": "2026-09-15T00:00:00",
-    "end": "2026-12-14T00:00:00",
+    "start": "2026-09-16T00:00:00",
+    "end": "2026-12-15T00:00:00",
     "query": "is:unresolved \"*App Hang* detected*\" dist:1121 !stack.function:HangInjectionService.imitateHangIfEligible"
   }
 ];
@@ -655,9 +655,9 @@ const RELEASE_WEEKLY      = [
     "short": "4.2649.1",
     "week_users": [
       0,
-      1930,
-      3575,
-      156
+      0,
+      0,
+      0
     ],
     "link_query": "is:unresolved \"*App Hang* detected*\" dist:1115"
   },
@@ -667,8 +667,8 @@ const RELEASE_WEEKLY      = [
     "week_users": [
       0,
       0,
-      1682,
-      334
+      0,
+      0
     ],
     "link_query": "is:unresolved \"*App Hang* detected*\" dist:1118"
   },
@@ -679,7 +679,7 @@ const RELEASE_WEEKLY      = [
       0,
       0,
       0,
-      16
+      0
     ],
     "link_query": "is:unresolved \"*App Hang* detected*\" dist:1121"
   }
@@ -688,15 +688,15 @@ const RELEASE_CATEGORIES  = [
   {
     "label": "4.2649.1",
     "short": "4.2649.1",
-    "total": 2250,
-    "start": "2026-09-15T00:00:00",
-    "end": "2026-12-14T00:00:00",
+    "total": 0,
+    "start": "2026-09-16T00:00:00",
+    "end": "2026-12-15T00:00:00",
     "categories": [
       {
         "key": "mapbox",
         "label": "Mapbox",
         "color": "#FFB3BA",
-        "users": 662,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1115  stack.function:[*Mapbox*,*NavigationMapView*]",
         "culprits": [
           "MetalView.draw",
@@ -714,7 +714,7 @@ const RELEASE_CATEGORIES  = [
         "key": "webkit",
         "label": "WebKit / WebView",
         "color": "#BAE1FF",
-        "users": 360,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1115 !stack.package:*Mapbox* !message:*Mapbox* stack.package:*WebKit*",
         "culprits": [
           "WebViewController.webView.getter",
@@ -727,7 +727,7 @@ const RELEASE_CATEGORIES  = [
         "key": "firebase",
         "label": "Firebase / Crashlytics",
         "color": "#FFFFBA",
-        "users": 239,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1115 !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* message:*FIRCLS*",
         "culprits": [
           "FIRCLSFileLoopWithWriteBlock",
@@ -739,7 +739,7 @@ const RELEASE_CATEGORIES  = [
         "key": "keyboard",
         "label": "Keyboard",
         "color": "#E0BBE4",
-        "users": 729,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1115 !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* stack.function:*UIKeyboard*",
         "culprits": []
       },
@@ -747,7 +747,7 @@ const RELEASE_CATEGORIES  = [
         "key": "location",
         "label": "Location",
         "color": "#B2F2EF",
-        "users": 187,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1115 !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* !stack.function:*UIKeyboard* stack.package:*CoreLocation*",
         "culprits": [
           "AppleLocationProvider.init",
@@ -760,7 +760,7 @@ const RELEASE_CATEGORIES  = [
         "key": "audio",
         "label": "Audio / Media",
         "color": "#FDFDCC",
-        "users": 37,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1115 !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* !stack.function:*UIKeyboard* stack.package:*AVFoundation*",
         "culprits": [
           "AudioPlayerImpl.registerRemoteSyncProvider",
@@ -772,7 +772,7 @@ const RELEASE_CATEGORIES  = [
         "key": "camera",
         "label": "Camera / AR",
         "color": "#97EDEA",
-        "users": 36,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1115 !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* !stack.function:*UIKeyboard* stack.function:*QRScanCameraOverlayView*",
         "culprits": [
           "QRScanCameraOverlayView",
@@ -808,15 +808,15 @@ const RELEASE_CATEGORIES  = [
   {
     "label": "4.2650.1",
     "short": "4.2650.1",
-    "total": 732,
-    "start": "2026-09-15T00:00:00",
-    "end": "2026-12-14T00:00:00",
+    "total": 0,
+    "start": "2026-09-16T00:00:00",
+    "end": "2026-12-15T00:00:00",
     "categories": [
       {
         "key": "mapbox",
         "label": "Mapbox",
         "color": "#FFB3BA",
-        "users": 207,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1118  stack.function:[*Mapbox*,*NavigationMapView*]",
         "culprits": [
           "MetalView.draw",
@@ -834,7 +834,7 @@ const RELEASE_CATEGORIES  = [
         "key": "webkit",
         "label": "WebKit / WebView",
         "color": "#BAE1FF",
-        "users": 116,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1118 !stack.package:*Mapbox* !message:*Mapbox* stack.package:*WebKit*",
         "culprits": [
           "WebViewController.webView.getter",
@@ -847,7 +847,7 @@ const RELEASE_CATEGORIES  = [
         "key": "firebase",
         "label": "Firebase / Crashlytics",
         "color": "#FFFFBA",
-        "users": 66,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1118 !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* message:*FIRCLS*",
         "culprits": [
           "FIRCLSFileLoopWithWriteBlock",
@@ -859,7 +859,7 @@ const RELEASE_CATEGORIES  = [
         "key": "keyboard",
         "label": "Keyboard",
         "color": "#E0BBE4",
-        "users": 274,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1118 !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* stack.function:*UIKeyboard*",
         "culprits": []
       },
@@ -867,7 +867,7 @@ const RELEASE_CATEGORIES  = [
         "key": "location",
         "label": "Location",
         "color": "#B2F2EF",
-        "users": 54,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1118 !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* !stack.function:*UIKeyboard* stack.package:*CoreLocation*",
         "culprits": [
           "AppleLocationProvider.init",
@@ -880,7 +880,7 @@ const RELEASE_CATEGORIES  = [
         "key": "audio",
         "label": "Audio / Media",
         "color": "#FDFDCC",
-        "users": 5,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1118 !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* !stack.function:*UIKeyboard* stack.package:*AVFoundation*",
         "culprits": [
           "AudioPlayerImpl.registerRemoteSyncProvider",
@@ -892,7 +892,7 @@ const RELEASE_CATEGORIES  = [
         "key": "camera",
         "label": "Camera / AR",
         "color": "#97EDEA",
-        "users": 10,
+        "users": 0,
         "query": "is:unresolved \"*App Hang* detected*\" dist:1118 !stack.package:*Mapbox* !message:*Mapbox* !stack.package:*WebKit*,*WebCore*,*WKWebView* !message:*FIRCLS*,*FireApp* !stack.function:*UIKeyboard* stack.function:*QRScanCameraOverlayView*",
         "culprits": [
           "QRScanCameraOverlayView",
@@ -929,8 +929,8 @@ const RELEASE_CATEGORIES  = [
     "label": "4.2651.1",
     "short": "4.2651.1",
     "total": 0,
-    "start": "2026-09-15T00:00:00",
-    "end": "2026-12-14T00:00:00",
+    "start": "2026-09-16T00:00:00",
+    "end": "2026-12-15T00:00:00",
     "categories": [
       {
         "key": "mapbox",
@@ -1051,17 +1051,17 @@ const DEVICE_CLASS        = [
     "key": "high",
     "label": "High-end",
     "color": "#6366f1",
-    "impacted_users": 323,
+    "impacted_users": 0,
     "query": "is:unresolved \"*App Hang* detected*\" device.class:high !stack.function:HangInjectionService.imitateHangIfEligible",
-    "total_riders": 174841
+    "total_riders": 0
   },
   {
     "key": "medium",
     "label": "Mid-range",
     "color": "#f59e0b",
-    "impacted_users": 796,
+    "impacted_users": 0,
     "query": "is:unresolved \"*App Hang* detected*\" device.class:medium !stack.function:HangInjectionService.imitateHangIfEligible",
-    "total_riders": 52038
+    "total_riders": 0
   },
   {
     "key": "low",
@@ -1069,453 +1069,14 @@ const DEVICE_CLASS        = [
     "color": "#94a3b8",
     "impacted_users": 0,
     "query": "is:unresolved \"*App Hang* detected*\" device.class:low !stack.function:HangInjectionService.imitateHangIfEligible",
-    "total_riders": 4806
+    "total_riders": 0
   }
 ];
 const COUNTRY_DATA        = {
   "month": "December 2026",
   "start": "2026-12-01T00:00:00",
-  "end": "2026-12-15T00:00:00",
-  "countries": [
-    {
-      "country_code": "tw",
-      "users": 1346,
-      "total_riders": 44100,
-      "query": "is:unresolved \"*App Hang* detected*\" country:tw"
-    },
-    {
-      "country_code": "ph",
-      "users": 921,
-      "total_riders": 12055,
-      "query": "is:unresolved \"*App Hang* detected*\" country:ph"
-    },
-    {
-      "country_code": "my",
-      "users": 852,
-      "total_riders": 19613,
-      "query": "is:unresolved \"*App Hang* detected*\" country:my"
-    },
-    {
-      "country_code": "gv-ma",
-      "users": 693,
-      "total_riders": 6997,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-ma"
-    },
-    {
-      "country_code": "sa",
-      "users": 653,
-      "total_riders": 12148,
-      "query": "is:unresolved \"*App Hang* detected*\" country:sa"
-    },
-    {
-      "country_code": "jo",
-      "users": 547,
-      "total_riders": 6783,
-      "query": "is:unresolved \"*App Hang* detected*\" country:jo"
-    },
-    {
-      "country_code": "ar",
-      "users": 499,
-      "total_riders": 25735,
-      "query": "is:unresolved \"*App Hang* detected*\" country:ar"
-    },
-    {
-      "country_code": "eg",
-      "users": 426,
-      "total_riders": 3106,
-      "query": "is:unresolved \"*App Hang* detected*\" country:eg"
-    },
-    {
-      "country_code": "gv-pl",
-      "users": 400,
-      "total_riders": 14974,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-pl"
-    },
-    {
-      "country_code": "gv-ua",
-      "users": 335,
-      "total_riders": 7675,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-ua"
-    },
-    {
-      "country_code": "hk",
-      "users": 331,
-      "total_riders": 13545,
-      "query": "is:unresolved \"*App Hang* detected*\" country:hk"
-    },
-    {
-      "country_code": "gv-es",
-      "users": 248,
-      "total_riders": 10734,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-es"
-    },
-    {
-      "country_code": "cl",
-      "users": 233,
-      "total_riders": 6801,
-      "query": "is:unresolved \"*App Hang* detected*\" country:cl"
-    },
-    {
-      "country_code": "iq",
-      "users": 233,
-      "total_riders": 2494,
-      "query": "is:unresolved \"*App Hang* detected*\" country:iq"
-    },
-    {
-      "country_code": "sg",
-      "users": 189,
-      "total_riders": 10662,
-      "query": "is:unresolved \"*App Hang* detected*\" country:sg"
-    },
-    {
-      "country_code": "om",
-      "users": 183,
-      "total_riders": 4336,
-      "query": "is:unresolved \"*App Hang* detected*\" country:om"
-    },
-    {
-      "country_code": "kh",
-      "users": 175,
-      "total_riders": 1156,
-      "query": "is:unresolved \"*App Hang* detected*\" country:kh"
-    },
-    {
-      "country_code": "do",
-      "users": 154,
-      "total_riders": 2216,
-      "query": "is:unresolved \"*App Hang* detected*\" country:do"
-    },
-    {
-      "country_code": "gv-it",
-      "users": 153,
-      "total_riders": 10232,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-it"
-    },
-    {
-      "country_code": "cz",
-      "users": 140,
-      "total_riders": 4832,
-      "query": "is:unresolved \"*App Hang* detected*\" country:cz"
-    },
-    {
-      "country_code": "gr",
-      "users": 139,
-      "total_riders": 8544,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gr"
-    },
-    {
-      "country_code": "se",
-      "users": 127,
-      "total_riders": 4759,
-      "query": "is:unresolved \"*App Hang* detected*\" country:se"
-    },
-    {
-      "country_code": "gv-ro",
-      "users": 122,
-      "total_riders": 3694,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-ro"
-    },
-    {
-      "country_code": "gv-ng",
-      "users": 118,
-      "total_riders": 609,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-ng"
-    },
-    {
-      "country_code": "gv-pt",
-      "users": 114,
-      "total_riders": 6107,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-pt"
-    },
-    {
-      "country_code": "pe",
-      "users": 112,
-      "total_riders": 2025,
-      "query": "is:unresolved \"*App Hang* detected*\" country:pe"
-    },
-    {
-      "country_code": "ae",
-      "users": 109,
-      "total_riders": 2134,
-      "query": "is:unresolved \"*App Hang* detected*\" country:ae"
-    },
-    {
-      "country_code": "hu",
-      "users": 94,
-      "total_riders": 3894,
-      "query": "is:unresolved \"*App Hang* detected*\" country:hu"
-    },
-    {
-      "country_code": "gv-ge",
-      "users": 72,
-      "total_riders": 3592,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-ge"
-    },
-    {
-      "country_code": "gv-kz",
-      "users": 72,
-      "total_riders": 2156,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-kz"
-    },
-    {
-      "country_code": "no",
-      "users": 65,
-      "total_riders": 3772,
-      "query": "is:unresolved \"*App Hang* detected*\" country:no"
-    },
-    {
-      "country_code": "la",
-      "users": 61,
-      "total_riders": 633,
-      "query": "is:unresolved \"*App Hang* detected*\" country:la"
-    },
-    {
-      "country_code": "kw",
-      "users": 50,
-      "total_riders": 939,
-      "query": "is:unresolved \"*App Hang* detected*\" country:kw"
-    },
-    {
-      "country_code": "at",
-      "users": 49,
-      "total_riders": 2367,
-      "query": "is:unresolved \"*App Hang* detected*\" country:at"
-    },
-    {
-      "country_code": "hn",
-      "users": 40,
-      "total_riders": 813,
-      "query": "is:unresolved \"*App Hang* detected*\" country:hn"
-    },
-    {
-      "country_code": "gv-tn",
-      "users": 40,
-      "total_riders": 653,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-tn"
-    },
-    {
-      "country_code": "sv",
-      "users": 39,
-      "total_riders": 585,
-      "query": "is:unresolved \"*App Hang* detected*\" country:sv"
-    },
-    {
-      "country_code": "gv-ci",
-      "users": 35,
-      "total_riders": 395,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-ci"
-    },
-    {
-      "country_code": "gv-ug",
-      "users": 35,
-      "total_riders": 210,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-ug"
-    },
-    {
-      "country_code": "ec",
-      "users": 33,
-      "total_riders": 1344,
-      "query": "is:unresolved \"*App Hang* detected*\" country:ec"
-    },
-    {
-      "country_code": "py",
-      "users": 32,
-      "total_riders": 868,
-      "query": "is:unresolved \"*App Hang* detected*\" country:py"
-    },
-    {
-      "country_code": "gv-bg",
-      "users": 30,
-      "total_riders": 1285,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-bg"
-    },
-    {
-      "country_code": "bd",
-      "users": 29,
-      "total_riders": 529,
-      "query": "is:unresolved \"*App Hang* detected*\" country:bd"
-    },
-    {
-      "country_code": "cy",
-      "users": 27,
-      "total_riders": 851,
-      "query": "is:unresolved \"*App Hang* detected*\" country:cy"
-    },
-    {
-      "country_code": "gv-rs",
-      "users": 26,
-      "total_riders": 872,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-rs"
-    },
-    {
-      "country_code": "qa",
-      "users": 25,
-      "total_riders": 168,
-      "query": "is:unresolved \"*App Hang* detected*\" country:qa"
-    },
-    {
-      "country_code": "gv-kg",
-      "users": 23,
-      "total_riders": 792,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-kg"
-    },
-    {
-      "country_code": "bo",
-      "users": 23,
-      "total_riders": 415,
-      "query": "is:unresolved \"*App Hang* detected*\" country:bo"
-    },
-    {
-      "country_code": "pa",
-      "users": 19,
-      "total_riders": 810,
-      "query": "is:unresolved \"*App Hang* detected*\" country:pa"
-    },
-    {
-      "country_code": "ni",
-      "users": 17,
-      "total_riders": 365,
-      "query": "is:unresolved \"*App Hang* detected*\" country:ni"
-    },
-    {
-      "country_code": "gt",
-      "users": 16,
-      "total_riders": 750,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gt"
-    },
-    {
-      "country_code": "gv-md",
-      "users": 16,
-      "total_riders": 504,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-md"
-    },
-    {
-      "country_code": "ve",
-      "users": 16,
-      "total_riders": 494,
-      "query": "is:unresolved \"*App Hang* detected*\" country:ve"
-    },
-    {
-      "country_code": "pk",
-      "users": 16,
-      "total_riders": 346,
-      "query": "is:unresolved \"*App Hang* detected*\" country:pk"
-    },
-    {
-      "country_code": "uy",
-      "users": 13,
-      "total_riders": 751,
-      "query": "is:unresolved \"*App Hang* detected*\" country:uy"
-    },
-    {
-      "country_code": "cr",
-      "users": 11,
-      "total_riders": 739,
-      "query": "is:unresolved \"*App Hang* detected*\" country:cr"
-    },
-    {
-      "country_code": "bh",
-      "users": 9,
-      "total_riders": 148,
-      "query": "is:unresolved \"*App Hang* detected*\" country:bh"
-    },
-    {
-      "country_code": "gv-me",
-      "users": 7,
-      "total_riders": 220,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-me"
-    },
-    {
-      "country_code": "gv-am",
-      "users": 6,
-      "total_riders": 179,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-am"
-    },
-    {
-      "country_code": "gv-ke",
-      "users": 4,
-      "total_riders": 100,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-ke"
-    },
-    {
-      "country_code": "gv-hr",
-      "users": 3,
-      "total_riders": 198,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-hr"
-    },
-    {
-      "country_code": "t3",
-      "users": 2,
-      "total_riders": 2926,
-      "query": "is:unresolved \"*App Hang* detected*\" country:t3"
-    },
-    {
-      "country_code": "mm",
-      "users": 2,
-      "total_riders": 158,
-      "query": "is:unresolved \"*App Hang* detected*\" country:mm"
-    },
-    {
-      "country_code": "t5",
-      "users": 0,
-      "total_riders": 85,
-      "query": "is:unresolved \"*App Hang* detected*\" country:t5"
-    },
-    {
-      "country_code": "de2",
-      "users": 0,
-      "total_riders": 19,
-      "query": "is:unresolved \"*App Hang* detected*\" country:de2"
-    },
-    {
-      "country_code": "kr2",
-      "users": 0,
-      "total_riders": 5,
-      "query": "is:unresolved \"*App Hang* detected*\" country:kr2"
-    },
-    {
-      "country_code": "fi",
-      "users": 0,
-      "total_riders": 2,
-      "query": "is:unresolved \"*App Hang* detected*\" country:fi"
-    },
-    {
-      "country_code": "th",
-      "users": 0,
-      "total_riders": 1,
-      "query": "is:unresolved \"*App Hang* detected*\" country:th"
-    },
-    {
-      "country_code": "b2",
-      "users": 0,
-      "total_riders": 0,
-      "query": "is:unresolved \"*App Hang* detected*\" country:b2"
-    },
-    {
-      "country_code": "q2",
-      "users": 0,
-      "total_riders": 0,
-      "query": "is:unresolved \"*App Hang* detected*\" country:q2"
-    },
-    {
-      "country_code": "gv-ba",
-      "users": 0,
-      "total_riders": 0,
-      "query": "is:unresolved \"*App Hang* detected*\" country:gv-ba"
-    },
-    {
-      "country_code": "dk",
-      "users": 0,
-      "total_riders": 0,
-      "query": "is:unresolved \"*App Hang* detected*\" country:dk"
-    },
-    {
-      "country_code": "sk",
-      "users": 0,
-      "total_riders": 0,
-      "query": "is:unresolved \"*App Hang* detected*\" country:sk"
-    }
-  ]
+  "end": "2026-12-16T00:00:00",
+  "countries": []
 };
 
 function sentryURL(row, month) {
@@ -2171,8 +1732,8 @@ MONTHS.forEach((month, mi) => {
       environment: "production",
       project: PROJECT_ID,
       query: tier.query,
-      start: "2026-12-13T00:00:00",
-      end:   "2026-12-14T00:00:00",
+      start: "2026-12-14T00:00:00",
+      end:   "2026-12-15T00:00:00",
     });
     window.open(BASE_URL + "?" + p.toString(), "_blank");
   }
