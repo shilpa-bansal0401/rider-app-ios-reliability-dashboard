@@ -104,7 +104,7 @@
 <h1>Fatal Crash Analysis — Rider iOS</h1>
 <p class="subtitle">
   Filter: <code>level:fatal handled:no</code> &nbsp;|&nbsp;
-  Data fetched: 27 Dec 2026 &nbsp;|&nbsp;
+  Data fetched: 28 Dec 2026 &nbsp;|&nbsp;
   Months: Oct 2026 · Nov 2026 · Dec 2026
 </p>
 
@@ -264,8 +264,8 @@
 
 <div class="panel" id="panel-country">
   <p style="font-size:13px;color:#666;margin-bottom:16px;">
-    Crash-impacted riders by <code>country_code</code> — December 2026 (partial, data up to 27 Dec 2026) &nbsp;|&nbsp;
-    Total riders from BigQuery (<code>rider_devices</code>, iOS, 2026-12-01 – 2026-12-28) &nbsp;|&nbsp;
+    Crash-impacted riders by <code>country_code</code> — December 2026 (partial, data up to 28 Dec 2026) &nbsp;|&nbsp;
+    Total riders from BigQuery (<code>rider_devices</code>, iOS, 2026-12-01 – 2026-12-29) &nbsp;|&nbsp;
     Click any row to open Sentry filtered by that country
   </p>
   <div style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:18px;margin-bottom:24px;overflow:auto;">
@@ -289,7 +289,7 @@
   <br>• <strong>Counts are deduplicated</strong> — each issue counted in exactly one category (highest priority wins).
      Priority: QUIC Protocol › Data Sync Upload › Watchdog/Fatal Hangs › Mapbox › Location › Core Logic/Concurrency › UIKit/Foundation.
   <br>• <strong>Filter:</strong> <code>level:fatal handled:no</code> — actionable unresolved fatal crashes where the event is unhandled.
-  <br>• <strong>Dec 2026 is a partial month (data up to 27 Dec 2026).</strong> Earlier months in this report are complete months.
+  <br>• <strong>Dec 2026 is a partial month (data up to 28 Dec 2026).</strong> Earlier months in this report are complete months.
   <br>• <strong>Device Class tab:</strong> both crash-impacted riders (Sentry) and fleet totals (BigQuery) are for yesterday only — giving a true daily impact rate.
   <br>• <strong>Delta arrows:</strong> ▲ = more users impacted (worse), ▼ = fewer (better).
   <br>• <strong>Release 4.2625.3 is excluded</strong> — it only rolled out to ~5% of riders and is not comparable to full-rollout releases.
@@ -512,15 +512,15 @@ const MONTHS          = [
   {
     "label": "December 2026",
     "short": "Dec 2026",
-    "total": 4528,
+    "total": 4665,
     "start": "2026-12-01T00:00:00",
-    "end": "2026-12-28T00:00:00",
+    "end": "2026-12-29T00:00:00",
     "categories": [
       {
         "key": "quic",
         "label": "QUIC Protocol",
         "color": "#A0C4FF",
-        "users": 537,
+        "users": 559,
         "query": "is:unresolved level:fatal handled:no  message:*QUIC*",
         "culprits": [
           "QUIC protocol errors",
@@ -542,7 +542,7 @@ const MONTHS          = [
         "key": "data_sync",
         "label": "Data Sync Upload",
         "color": "#BDE0FE",
-        "users": 57,
+        "users": 59,
         "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* message:*DataSync*",
         "culprits": [
           "Data sync upload",
@@ -554,7 +554,7 @@ const MONTHS          = [
         "key": "watchdog",
         "label": "Watchdog / Fatal Hangs",
         "color": "#FFADAD",
-        "users": 3881,
+        "users": 3992,
         "query": "is:unresolved level:fatal handled:no  error.mechanism:watchdog_termination",
         "culprits": [
           "Watchdog termination",
@@ -566,7 +566,7 @@ const MONTHS          = [
         "key": "mapbox",
         "label": "Mapbox",
         "color": "#FFD6A5",
-        "users": 40,
+        "users": 42,
         "query": "is:unresolved level:fatal handled:no  Mapbox",
         "culprits": [
           "Mapbox SDK",
@@ -930,7 +930,7 @@ const WEEKS           = [
   {
     "label": "Dec 21 - Dec 27",
     "short": "Dec 21",
-    "total": 1150,
+    "total": 1179,
     "start": "2026-12-21T00:00:00",
     "end": "2026-12-28T00:00:00",
     "categories": [
@@ -972,7 +972,7 @@ const WEEKS           = [
         "key": "watchdog",
         "label": "Watchdog / Fatal Hangs",
         "color": "#FFADAD",
-        "users": 993,
+        "users": 1022,
         "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* error.mechanism:watchdog_termination",
         "culprits": [
           "Watchdog termination",
@@ -1034,45 +1034,34 @@ const WEEKS           = [
 ];
 const RELEASES        = [
   {
-    "label": "4.2649.1",
-    "short": "4.2649.1",
-    "users": 2109,
-    "issues": 0,
-    "start": "2026-09-28T00:00:00",
-    "end": "2026-12-27T00:00:00",
-    "query": "is:unresolved level:fatal handled:no dist:1115"
-  },
-  {
     "label": "4.2650.1",
     "short": "4.2650.1",
-    "users": 1804,
+    "users": 1817,
     "issues": 0,
-    "start": "2026-09-28T00:00:00",
-    "end": "2026-12-27T00:00:00",
+    "start": "2026-09-29T00:00:00",
+    "end": "2026-12-28T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1118"
   },
   {
     "label": "4.2651.1",
     "short": "4.2651.1",
-    "users": 1841,
+    "users": 2041,
     "issues": 0,
-    "start": "2026-09-28T00:00:00",
-    "end": "2026-12-27T00:00:00",
+    "start": "2026-09-29T00:00:00",
+    "end": "2026-12-28T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1121"
+  },
+  {
+    "label": "4.2652.1",
+    "short": "4.2652.1",
+    "users": 0,
+    "issues": 0,
+    "start": "2026-09-29T00:00:00",
+    "end": "2026-12-28T00:00:00",
+    "query": "is:unresolved level:fatal handled:no dist:1124"
   }
 ];
 const RELEASE_WEEKLY    = [
-  {
-    "label": "4.2649.1",
-    "short": "4.2649.1",
-    "week_users": [
-      638,
-      1256,
-      227,
-      68
-    ],
-    "link_query": "is:unresolved level:fatal handled:no dist:1115"
-  },
   {
     "label": "4.2650.1",
     "short": "4.2650.1",
@@ -1080,7 +1069,7 @@ const RELEASE_WEEKLY    = [
       0,
       585,
       1115,
-      175
+      176
     ],
     "link_query": "is:unresolved level:fatal handled:no dist:1118"
   },
@@ -1091,64 +1080,75 @@ const RELEASE_WEEKLY    = [
       0,
       0,
       571,
-      1489
+      1529
     ],
     "link_query": "is:unresolved level:fatal handled:no dist:1121"
+  },
+  {
+    "label": "4.2652.1",
+    "short": "4.2652.1",
+    "week_users": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "link_query": "is:unresolved level:fatal handled:no dist:1124"
   }
 ];
 const WATCHDOG_RELEASES = [
   {
-    "label": "4.2649.1",
-    "short": "4.2649.1",
-    "users": 1142,
-    "issues": 0,
-    "start": "2026-09-28T00:00:00",
-    "end": "2026-12-27T00:00:00",
-    "query": "is:unresolved level:fatal handled:no dist:1115 error.mechanism:watchdog_termination"
-  },
-  {
     "label": "4.2650.1",
     "short": "4.2650.1",
-    "users": 961,
+    "users": 969,
     "issues": 0,
-    "start": "2026-09-28T00:00:00",
-    "end": "2026-12-27T00:00:00",
+    "start": "2026-09-29T00:00:00",
+    "end": "2026-12-28T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1118 error.mechanism:watchdog_termination"
   },
   {
     "label": "4.2651.1",
     "short": "4.2651.1",
-    "users": 978,
+    "users": 1092,
     "issues": 0,
-    "start": "2026-09-28T00:00:00",
-    "end": "2026-12-27T00:00:00",
+    "start": "2026-09-29T00:00:00",
+    "end": "2026-12-28T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1121 error.mechanism:watchdog_termination"
+  },
+  {
+    "label": "4.2652.1",
+    "short": "4.2652.1",
+    "users": 0,
+    "issues": 0,
+    "start": "2026-09-29T00:00:00",
+    "end": "2026-12-28T00:00:00",
+    "query": "is:unresolved level:fatal handled:no dist:1124 error.mechanism:watchdog_termination"
   }
 ];
 const MAPBOX_RELEASES   = [
   {
-    "label": "4.2649.1",
-    "short": "4.2649.1",
-    "users": 181,
-    "start": "2026-09-28T00:00:00",
-    "end": "2026-12-27T00:00:00",
-    "query": "is:unresolved level:fatal handled:no dist:1115 Mapbox"
-  },
-  {
     "label": "4.2650.1",
     "short": "4.2650.1",
-    "users": 203,
-    "start": "2026-09-28T00:00:00",
-    "end": "2026-12-27T00:00:00",
+    "users": 205,
+    "start": "2026-09-29T00:00:00",
+    "end": "2026-12-28T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1118 Mapbox"
   },
   {
     "label": "4.2651.1",
     "short": "4.2651.1",
-    "users": 160,
-    "start": "2026-09-28T00:00:00",
-    "end": "2026-12-27T00:00:00",
+    "users": 173,
+    "start": "2026-09-29T00:00:00",
+    "end": "2026-12-28T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1121 Mapbox"
+  },
+  {
+    "label": "4.2652.1",
+    "short": "4.2652.1",
+    "users": 0,
+    "start": "2026-09-29T00:00:00",
+    "end": "2026-12-28T00:00:00",
+    "query": "is:unresolved level:fatal handled:no dist:1124 Mapbox"
   }
 ];
 const DEVICE_CLASS      = [
@@ -1156,7 +1156,7 @@ const DEVICE_CLASS      = [
     "key": "high",
     "label": "High-end",
     "color": "#6366f1",
-    "impacted_users": 157,
+    "impacted_users": 173,
     "query": "is:unresolved level:fatal handled:no device.class:high",
     "total_riders": 0
   },
@@ -1164,7 +1164,7 @@ const DEVICE_CLASS      = [
     "key": "medium",
     "label": "Mid-range",
     "color": "#f59e0b",
-    "impacted_users": 98,
+    "impacted_users": 104,
     "query": "is:unresolved level:fatal handled:no device.class:medium",
     "total_riders": 0
   },
@@ -1180,7 +1180,7 @@ const DEVICE_CLASS      = [
 const COUNTRY_DATA      = {
   "month": "December 2026",
   "start": "2026-12-01T00:00:00",
-  "end": "2026-12-28T00:00:00",
+  "end": "2026-12-29T00:00:00",
   "countries": []
 };
 
@@ -1866,8 +1866,8 @@ MONTHS.forEach(m => {
       environment: "production",
       project: PROJECT_ID,
       query: tier.query,
-      start: "2026-12-26T00:00:00",
-      end:   "2026-12-27T00:00:00",
+      start: "2026-12-27T00:00:00",
+      end:   "2026-12-28T00:00:00",
     });
     window.open(BASE_URL + "?" + p.toString(), "_blank");
   }
