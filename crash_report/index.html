@@ -104,7 +104,7 @@
 <h1>Fatal Crash Analysis — Rider iOS</h1>
 <p class="subtitle">
   Filter: <code>level:fatal handled:no</code> &nbsp;|&nbsp;
-  Data fetched: 30 Dec 2026 &nbsp;|&nbsp;
+  Data fetched: 31 Dec 2026 &nbsp;|&nbsp;
   Months: Oct 2026 · Nov 2026 · Dec 2026
 </p>
 
@@ -264,8 +264,8 @@
 
 <div class="panel" id="panel-country">
   <p style="font-size:13px;color:#666;margin-bottom:16px;">
-    Crash-impacted riders by <code>country_code</code> — December 2026 (partial, data up to 30 Dec 2026) &nbsp;|&nbsp;
-    Total riders from BigQuery (<code>rider_devices</code>, iOS, 2026-12-01 – 2026-12-31) &nbsp;|&nbsp;
+    Crash-impacted riders by <code>country_code</code> — December 2026 (partial, data up to 31 Dec 2026) &nbsp;|&nbsp;
+    Total riders from BigQuery (<code>rider_devices</code>, iOS, 2026-12-01 – 2027-01-01) &nbsp;|&nbsp;
     Click any row to open Sentry filtered by that country
   </p>
   <div style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:18px;margin-bottom:24px;overflow:auto;">
@@ -289,7 +289,7 @@
   <br>• <strong>Counts are deduplicated</strong> — each issue counted in exactly one category (highest priority wins).
      Priority: QUIC Protocol › Data Sync Upload › Watchdog/Fatal Hangs › Mapbox › Location › Core Logic/Concurrency › UIKit/Foundation.
   <br>• <strong>Filter:</strong> <code>level:fatal handled:no</code> — actionable unresolved fatal crashes where the event is unhandled.
-  <br>• <strong>Dec 2026 is a partial month (data up to 30 Dec 2026).</strong> Earlier months in this report are complete months.
+  <br>• <strong>Dec 2026 is a partial month (data up to 31 Dec 2026).</strong> Earlier months in this report are complete months.
   <br>• <strong>Device Class tab:</strong> both crash-impacted riders (Sentry) and fleet totals (BigQuery) are for yesterday only — giving a true daily impact rate.
   <br>• <strong>Delta arrows:</strong> ▲ = more users impacted (worse), ▼ = fewer (better).
   <br>• <strong>Release 4.2625.3 is excluded</strong> — it only rolled out to ~5% of riders and is not comparable to full-rollout releases.
@@ -304,7 +304,7 @@ const MONTHS          = [
   {
     "label": "October 2026",
     "short": "Oct 2026",
-    "total": 4615,
+    "total": 4464,
     "start": "2026-10-01T00:00:00",
     "end": "2026-11-01T00:00:00",
     "categories": [
@@ -312,7 +312,7 @@ const MONTHS          = [
         "key": "quic",
         "label": "QUIC Protocol",
         "color": "#A0C4FF",
-        "users": 465,
+        "users": 447,
         "query": "is:unresolved level:fatal handled:no  message:*QUIC*",
         "culprits": [
           "QUIC protocol errors",
@@ -324,7 +324,7 @@ const MONTHS          = [
         "key": "rider_home",
         "label": "Rider Home",
         "color": "#FFC6FF",
-        "users": 66,
+        "users": 59,
         "query": "is:unresolved level:fatal handled:no  message:*RiderHomeDataService*",
         "culprits": [
           "RiderHomeDataService"
@@ -334,7 +334,7 @@ const MONTHS          = [
         "key": "data_sync",
         "label": "Data Sync Upload",
         "color": "#BDE0FE",
-        "users": 35,
+        "users": 34,
         "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* message:*DataSync*",
         "culprits": [
           "Data sync upload",
@@ -346,7 +346,7 @@ const MONTHS          = [
         "key": "watchdog",
         "label": "Watchdog / Fatal Hangs",
         "color": "#FFADAD",
-        "users": 4013,
+        "users": 3888,
         "query": "is:unresolved level:fatal handled:no  error.mechanism:watchdog_termination",
         "culprits": [
           "Watchdog termination",
@@ -512,15 +512,15 @@ const MONTHS          = [
   {
     "label": "December 2026",
     "short": "Dec 2026",
-    "total": 4971,
+    "total": 5099,
     "start": "2026-12-01T00:00:00",
-    "end": "2026-12-31T00:00:00",
+    "end": "2027-01-01T00:00:00",
     "categories": [
       {
         "key": "quic",
         "label": "QUIC Protocol",
         "color": "#A0C4FF",
-        "users": 603,
+        "users": 612,
         "query": "is:unresolved level:fatal handled:no  message:*QUIC*",
         "culprits": [
           "QUIC protocol errors",
@@ -532,7 +532,7 @@ const MONTHS          = [
         "key": "rider_home",
         "label": "Rider Home",
         "color": "#FFC6FF",
-        "users": 8,
+        "users": 9,
         "query": "is:unresolved level:fatal handled:no  message:*RiderHomeDataService*",
         "culprits": [
           "RiderHomeDataService"
@@ -542,7 +542,7 @@ const MONTHS          = [
         "key": "data_sync",
         "label": "Data Sync Upload",
         "color": "#BDE0FE",
-        "users": 64,
+        "users": 66,
         "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* message:*DataSync*",
         "culprits": [
           "Data sync upload",
@@ -554,7 +554,7 @@ const MONTHS          = [
         "key": "watchdog",
         "label": "Watchdog / Fatal Hangs",
         "color": "#FFADAD",
-        "users": 4241,
+        "users": 4354,
         "query": "is:unresolved level:fatal handled:no  error.mechanism:watchdog_termination",
         "culprits": [
           "Watchdog termination",
@@ -566,7 +566,7 @@ const MONTHS          = [
         "key": "mapbox",
         "label": "Mapbox",
         "color": "#FFD6A5",
-        "users": 50,
+        "users": 53,
         "query": "is:unresolved level:fatal handled:no  Mapbox",
         "culprits": [
           "Mapbox SDK",
@@ -615,110 +615,6 @@ const MONTHS          = [
   }
 ];
 const WEEKS           = [
-  {
-    "label": "Nov 30 - Dec 06",
-    "short": "Nov 30",
-    "total": 1297,
-    "start": "2026-11-30T00:00:00",
-    "end": "2026-12-07T00:00:00",
-    "categories": [
-      {
-        "key": "quic",
-        "label": "QUIC Protocol",
-        "color": "#A0C4FF",
-        "users": 127,
-        "query": "is:unresolved level:fatal handled:no  message:*QUIC*",
-        "culprits": [
-          "QUIC protocol errors",
-          "Network transport failures",
-          "Cronet / HTTP3 stack"
-        ]
-      },
-      {
-        "key": "rider_home",
-        "label": "Rider Home",
-        "color": "#FFC6FF",
-        "users": 3,
-        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* message:*RiderHomeDataService*",
-        "culprits": [
-          "RiderHomeDataService"
-        ]
-      },
-      {
-        "key": "data_sync",
-        "label": "Data Sync Upload",
-        "color": "#BDE0FE",
-        "users": 13,
-        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* message:*DataSync*",
-        "culprits": [
-          "Data sync upload",
-          "Upload pipeline",
-          "Background sync"
-        ]
-      },
-      {
-        "key": "watchdog",
-        "label": "Watchdog / Fatal Hangs",
-        "color": "#FFADAD",
-        "users": 1153,
-        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* error.mechanism:watchdog_termination",
-        "culprits": [
-          "Watchdog termination",
-          "Main thread blocked",
-          "App unresponsive (0x8badf00d)"
-        ]
-      },
-      {
-        "key": "mapbox",
-        "label": "Mapbox",
-        "color": "#FFD6A5",
-        "users": 0,
-        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* !error.mechanism:watchdog_termination Mapbox",
-        "culprits": [
-          "Mapbox SDK",
-          "Map rendering",
-          "Navigation / tiles",
-          "Camera / map lifecycle"
-        ]
-      },
-      {
-        "key": "location",
-        "label": "Location",
-        "color": "#CAFFBF",
-        "users": 1,
-        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* !error.mechanism:watchdog_termination !stack.package:*Mapbox* !stack.function:*Mapbox* !message:*Mapbox* stack.package:*CoreLocation*",
-        "culprits": [
-          "CoreLocation",
-          "Location provider",
-          "Location manager"
-        ]
-      },
-      {
-        "key": "core_logic",
-        "label": "Core Logic / Concurrency",
-        "color": "#D0BFFF",
-        "users": 0,
-        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* !error.mechanism:watchdog_termination !stack.package:*Mapbox* !stack.function:*Mapbox* !message:*Mapbox* !stack.package:*CoreLocation* !stack.function:*CLLocation* !stack.function:*Location* message:*concurrency*",
-        "culprits": [
-          "Swift concurrency",
-          "DispatchQueue",
-          "Core business logic"
-        ]
-      },
-      {
-        "key": "uikit",
-        "label": "UIKit / Foundation",
-        "color": "#FFB5A7",
-        "users": 0,
-        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* !error.mechanism:watchdog_termination !stack.package:*Mapbox* !stack.function:*Mapbox* !message:*Mapbox* !stack.package:*CoreLocation* !stack.function:*CLLocation* !stack.function:*Location* !message:*concurrency* !message:*Concurrency* !stack.function:*swift_task* !stack.function:*Task* !stack.function:*DispatchQueue* !stack.function:*_dispatch* stack.package:*UIKit*",
-        "culprits": [
-          "UIKit",
-          "Foundation",
-          "App lifecycle / view controller stack"
-        ]
-      }
-    ]
-  },
   {
     "label": "Dec 07 - Dec 13",
     "short": "Dec 07",
@@ -1030,34 +926,138 @@ const WEEKS           = [
         ]
       }
     ]
+  },
+  {
+    "label": "Dec 28 - Dec 31 (partial)",
+    "short": "Dec 28",
+    "total": 678,
+    "start": "2026-12-28T00:00:00",
+    "end": "2027-01-01T00:00:00",
+    "categories": [
+      {
+        "key": "quic",
+        "label": "QUIC Protocol",
+        "color": "#A0C4FF",
+        "users": 78,
+        "query": "is:unresolved level:fatal handled:no  message:*QUIC*",
+        "culprits": [
+          "QUIC protocol errors",
+          "Network transport failures",
+          "Cronet / HTTP3 stack"
+        ]
+      },
+      {
+        "key": "rider_home",
+        "label": "Rider Home",
+        "color": "#FFC6FF",
+        "users": 1,
+        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* message:*RiderHomeDataService*",
+        "culprits": [
+          "RiderHomeDataService"
+        ]
+      },
+      {
+        "key": "data_sync",
+        "label": "Data Sync Upload",
+        "color": "#BDE0FE",
+        "users": 8,
+        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* message:*DataSync*",
+        "culprits": [
+          "Data sync upload",
+          "Upload pipeline",
+          "Background sync"
+        ]
+      },
+      {
+        "key": "watchdog",
+        "label": "Watchdog / Fatal Hangs",
+        "color": "#FFADAD",
+        "users": 586,
+        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* error.mechanism:watchdog_termination",
+        "culprits": [
+          "Watchdog termination",
+          "Main thread blocked",
+          "App unresponsive (0x8badf00d)"
+        ]
+      },
+      {
+        "key": "mapbox",
+        "label": "Mapbox",
+        "color": "#FFD6A5",
+        "users": 5,
+        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* !error.mechanism:watchdog_termination Mapbox",
+        "culprits": [
+          "Mapbox SDK",
+          "Map rendering",
+          "Navigation / tiles",
+          "Camera / map lifecycle"
+        ]
+      },
+      {
+        "key": "location",
+        "label": "Location",
+        "color": "#CAFFBF",
+        "users": 0,
+        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* !error.mechanism:watchdog_termination !stack.package:*Mapbox* !stack.function:*Mapbox* !message:*Mapbox* stack.package:*CoreLocation*",
+        "culprits": [
+          "CoreLocation",
+          "Location provider",
+          "Location manager"
+        ]
+      },
+      {
+        "key": "core_logic",
+        "label": "Core Logic / Concurrency",
+        "color": "#D0BFFF",
+        "users": 0,
+        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* !error.mechanism:watchdog_termination !stack.package:*Mapbox* !stack.function:*Mapbox* !message:*Mapbox* !stack.package:*CoreLocation* !stack.function:*CLLocation* !stack.function:*Location* message:*concurrency*",
+        "culprits": [
+          "Swift concurrency",
+          "DispatchQueue",
+          "Core business logic"
+        ]
+      },
+      {
+        "key": "uikit",
+        "label": "UIKit / Foundation",
+        "color": "#FFB5A7",
+        "users": 0,
+        "query": "is:unresolved level:fatal handled:no !message:*QUIC* !message:*quic* !stack.function:*quic* !stack.package:*Cronet* !stack.function:*RiderHomeDataService* !message:*DataSync* !message:*Data Sync* !stack.function:*DataSync* !stack.function:*Upload* !stack.function:*upload* !error.mechanism:watchdog_termination !stack.package:*Mapbox* !stack.function:*Mapbox* !message:*Mapbox* !stack.package:*CoreLocation* !stack.function:*CLLocation* !stack.function:*Location* !message:*concurrency* !message:*Concurrency* !stack.function:*swift_task* !stack.function:*Task* !stack.function:*DispatchQueue* !stack.function:*_dispatch* stack.package:*UIKit*",
+        "culprits": [
+          "UIKit",
+          "Foundation",
+          "App lifecycle / view controller stack"
+        ]
+      }
+    ]
   }
 ];
 const RELEASES        = [
   {
     "label": "4.2649.1",
     "short": "4.2649.1",
-    "users": 2128,
+    "users": 2132,
     "issues": 0,
-    "start": "2026-10-01T00:00:00",
-    "end": "2026-12-30T00:00:00",
+    "start": "2026-10-02T00:00:00",
+    "end": "2026-12-31T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1115"
   },
   {
     "label": "4.2650.1",
     "short": "4.2650.1",
-    "users": 1831,
+    "users": 1836,
     "issues": 0,
-    "start": "2026-10-01T00:00:00",
-    "end": "2026-12-30T00:00:00",
+    "start": "2026-10-02T00:00:00",
+    "end": "2026-12-31T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1118"
   },
   {
     "label": "4.2651.1",
     "short": "4.2651.1",
-    "users": 2492,
+    "users": 2701,
     "issues": 0,
-    "start": "2026-10-01T00:00:00",
-    "end": "2026-12-30T00:00:00",
+    "start": "2026-10-02T00:00:00",
+    "end": "2026-12-31T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1121"
   }
 ];
@@ -1066,10 +1066,10 @@ const RELEASE_WEEKLY    = [
     "label": "4.2649.1",
     "short": "4.2649.1",
     "week_users": [
-      638,
       1256,
       227,
-      70
+      70,
+      25
     ],
     "link_query": "is:unresolved level:fatal handled:no dist:1115"
   },
@@ -1077,10 +1077,10 @@ const RELEASE_WEEKLY    = [
     "label": "4.2650.1",
     "short": "4.2650.1",
     "week_users": [
-      0,
       585,
       1115,
-      176
+      176,
+      34
     ],
     "link_query": "is:unresolved level:fatal handled:no dist:1118"
   },
@@ -1089,9 +1089,9 @@ const RELEASE_WEEKLY    = [
     "short": "4.2651.1",
     "week_users": [
       0,
-      0,
       571,
-      1530
+      1530,
+      994
     ],
     "link_query": "is:unresolved level:fatal handled:no dist:1121"
   }
@@ -1102,26 +1102,26 @@ const WATCHDOG_RELEASES = [
     "short": "4.2649.1",
     "users": 1156,
     "issues": 0,
-    "start": "2026-10-01T00:00:00",
-    "end": "2026-12-30T00:00:00",
+    "start": "2026-10-02T00:00:00",
+    "end": "2026-12-31T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1115 error.mechanism:watchdog_termination"
   },
   {
     "label": "4.2650.1",
     "short": "4.2650.1",
-    "users": 976,
+    "users": 978,
     "issues": 0,
-    "start": "2026-10-01T00:00:00",
-    "end": "2026-12-30T00:00:00",
+    "start": "2026-10-02T00:00:00",
+    "end": "2026-12-31T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1118 error.mechanism:watchdog_termination"
   },
   {
     "label": "4.2651.1",
     "short": "4.2651.1",
-    "users": 1328,
+    "users": 1447,
     "issues": 0,
-    "start": "2026-10-01T00:00:00",
-    "end": "2026-12-30T00:00:00",
+    "start": "2026-10-02T00:00:00",
+    "end": "2026-12-31T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1121 error.mechanism:watchdog_termination"
   }
 ];
@@ -1129,25 +1129,25 @@ const MAPBOX_RELEASES   = [
   {
     "label": "4.2649.1",
     "short": "4.2649.1",
-    "users": 182,
-    "start": "2026-10-01T00:00:00",
-    "end": "2026-12-30T00:00:00",
+    "users": 183,
+    "start": "2026-10-02T00:00:00",
+    "end": "2026-12-31T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1115 Mapbox"
   },
   {
     "label": "4.2650.1",
     "short": "4.2650.1",
-    "users": 208,
-    "start": "2026-10-01T00:00:00",
-    "end": "2026-12-30T00:00:00",
+    "users": 209,
+    "start": "2026-10-02T00:00:00",
+    "end": "2026-12-31T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1118 Mapbox"
   },
   {
     "label": "4.2651.1",
     "short": "4.2651.1",
-    "users": 204,
-    "start": "2026-10-01T00:00:00",
-    "end": "2026-12-30T00:00:00",
+    "users": 219,
+    "start": "2026-10-02T00:00:00",
+    "end": "2026-12-31T00:00:00",
     "query": "is:unresolved level:fatal handled:no dist:1121 Mapbox"
   }
 ];
@@ -1156,7 +1156,7 @@ const DEVICE_CLASS      = [
     "key": "high",
     "label": "High-end",
     "color": "#6366f1",
-    "impacted_users": 187,
+    "impacted_users": 167,
     "query": "is:unresolved level:fatal handled:no device.class:high",
     "total_riders": 0
   },
@@ -1164,7 +1164,7 @@ const DEVICE_CLASS      = [
     "key": "medium",
     "label": "Mid-range",
     "color": "#f59e0b",
-    "impacted_users": 135,
+    "impacted_users": 116,
     "query": "is:unresolved level:fatal handled:no device.class:medium",
     "total_riders": 0
   },
@@ -1180,7 +1180,7 @@ const DEVICE_CLASS      = [
 const COUNTRY_DATA      = {
   "month": "December 2026",
   "start": "2026-12-01T00:00:00",
-  "end": "2026-12-31T00:00:00",
+  "end": "2027-01-01T00:00:00",
   "countries": []
 };
 
@@ -1866,8 +1866,8 @@ MONTHS.forEach(m => {
       environment: "production",
       project: PROJECT_ID,
       query: tier.query,
-      start: "2026-12-29T00:00:00",
-      end:   "2026-12-30T00:00:00",
+      start: "2026-12-30T00:00:00",
+      end:   "2026-12-31T00:00:00",
     });
     window.open(BASE_URL + "?" + p.toString(), "_blank");
   }
